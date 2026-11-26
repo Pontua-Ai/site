@@ -395,10 +395,11 @@ ${texto}
             "Content-Type": "application/json"
           },
           body: JSON.stringify({
-            model: "google/gemma-4-26b-a4b-it:free",
+            model: "openrouter/free",
             messages: [{ role: "user", content: prompt }],
-            max_tokens: 4000,
-            temperature: 0.7
+            max_tokens: 8000,
+            temperature: 0.2,
+            reasoning:{effort:"medium", exclude:true}
           })
         });
 
