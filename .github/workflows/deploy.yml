@@ -23,11 +23,14 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Criar config.js com chave OpenRouter
+      - name: Criar arquivos de configuração a partir dos secrets
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
         run: |
-          echo "export const config = {" > src/scripts/config.js
-          echo "  OPENROUTER_API_KEY: \"${{ secrets.OPENROUTER_API_KEY }}\"" >> src/scripts/config.js
-          echo "};" >> src/scripts/config.js
+          printf 'export const config = {\n  OPENROUTER_API_KEY: "%s"\n};\n' "$OPENROUTER_API_KEY" > src/scripts/config.js
+          printf 'export const SUPABASE_URL = "%s";\nexport const SUPABASE_KEY = "%s";\n' "$SUPABASE_URL" "$SUPABASE_KEY" > src/scripts/supabase-config.js
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

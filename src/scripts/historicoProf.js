@@ -121,8 +121,7 @@ export async function carregarHistorico() {
     }
 
     container.innerHTML = '<div class="empty-state" style="display:flex;align-items:center;justify-content:center;gap:10px;padding:60px 20px;color:var(--text-gray)"><span class="loading-spinner"></span> Carregando perguntas...</div>';
-    // Liga os botões (editar/excluir) antes de renderizar: o listener é
-    // delegado no container, então funciona mesmo com o carregamento em curso
+    // Liga os botões (editar/excluir) antes de renderizar
     configurarBotoes();
 
     let primeiraRenderizada = false;

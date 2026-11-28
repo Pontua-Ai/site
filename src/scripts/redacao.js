@@ -81,7 +81,7 @@ Retorne em JSON no formato:
   "C3": { "nota": number, "motivo": string },
   "C4": { "nota": number, "motivo": string },
   "C5": { "nota": number, "motivo": string },
-  "nota_final": number,
+  "nota_final": number
 }
 Titulo:
 ${titulo}
@@ -395,10 +395,17 @@ ${texto}
             "Content-Type": "application/json"
           },
           body: JSON.stringify({
-            model: "google/gemma-4-26b-a4b-it:free",
-            messages: [{ role: "user", content: prompt }],
-            max_tokens: 4000,
-            temperature: 0.7
+            model: "nvidia/nemotron-3-ultra-550b-a55b:free",
+            messages: [
+              {
+                role: "system",
+                content: "Responda somente com um objeto JSON válido, sem markdown, títulos ou texto fora do JSON. Não inclua vírgula depois do último campo. Mantenha cada 'motivo' em até 3 frases."
+              },
+              { role: "user", content: prompt }
+            ],
+            max_tokens: 8000,
+            temperature: 0.2,
+            reasoning: { effort: "medium", exclude: true }
           })
         });
 
@@ -412,6 +419,9 @@ ${texto}
         const fullContent = raw.choices?.[0]?.message?.content || "";
         let text = fullContent.trim() || "{}";
         text = text.replace(/```(?:json)?\s*/gi, '').replace(/```/g, '').trim();
+        if (finishReason === "length" || !text.includes("{")) {
+          throw new Error("Resposta da IA incompleta ou fora do formato JSON");
+        }
         return { text, finishReason };
       } catch (error) {
         if (i < retentativas - 1) {
