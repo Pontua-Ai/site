@@ -1,6 +1,7 @@
 # Credenciais - manter privado
 .env
 src/scripts/config.js
+src/scripts/config.local.js
 src/scripts/supabase-config.js
 *.log
 
